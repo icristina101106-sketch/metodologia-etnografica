@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodología Etnográfica en Educación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fdf7fb;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* HEADER HERO */
+        .hero {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.95);
+            font-size: 1.4rem;
+            font-weight: 300;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 1.2rem 2rem;
+            color: #c44569;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            background: #fff0f5;
+            border-bottom-color: #ff6b9d;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* TEAM SECTION */
+        .team-section {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .team-title {
+            color: #c44569;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(196, 69, 105, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* CONTENT SECTION */
+        .content-section {
+            padding: 5rem 0;
+        }
+
+        .section-block {
+            background: white;
+            margin-bottom: 4rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            padding: 2.5rem;
+            color: white;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .section-content {
+            padding: 3rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #ffe5f0 0%, #f3e5ff 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c44569;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 2rem;
+            border: 3px dashed #ffb3d9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .placeholder-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .text-content h3 {
+            color: #c44569;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .text-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .text-content ul {
+            margin-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .text-content li {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        /* DIAGRAM */
+        .diagram-section {
+            background: white;
+            padding: 4rem 3rem;
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .diagram-title {
+            text-align: center;
+            color: #c44569;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .diagram-flow {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flow-box {
+            background: #fff0f5;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            border-left: 6px solid #ff6b9d;
+            box-shadow: 0 4px 15px rgba(196, 69, 105, 0.1);
+        }
+
+        .flow-box h4 {
+            color: #c44569;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: #ff6b9d;
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+
+        /* VIDEO SECTION */
+        .video-section {
+            background: white;
+            padding: 4rem 3rem;
+            border-radius: 20px;
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .video-section h2 {
+            text-align: center;
+            color: #c44569;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(196, 69, 105, 0.2);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-team {
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                padding: 1rem 1.5rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-content {
+                padding: 2rem;
+            }
+        }
+
+        /* INSTRUCTIONS BOX */
+        .instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .instructions p {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+
+        .instructions code {
+            background: #f8d7da;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Metodología Etnográfica en Educación</h1>
+            <p>Una comprensión profunda de la cultura escolar y sus significados</p>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="#team">Equipo</a></li>
+            <li><a href="#aplicacion">Aplicación</a></li>
+            <li><a href="#entrevistas">Entrevistas</a></li>
+            <li><a href="#teorizacion">Teorización</a></li>
+            <li><a href="#estructuras">Estructuras</a></li>
+            <li><a href="#sintesis">Síntesis</a></li>
+            <li><a href="#videos">Videos</a></li>
+        </ul>
+    </nav>
+
+    <!-- INSTRUCTIONS -->
+    <div class="container">
+        <div class="instructions">
+            <h3>📝 INSTRUCCIONES PARA PERSONALIZAR:</h3>
+            <p><strong>Para agregar imágenes:</strong> Busca <code>&lt;div class="image-container"&gt;</code> y dentro de ese div agrega: <code>&lt;img src="nombre-imagen.jpg" alt="Descripción"&gt;</code></p>
+            <p><strong>Para cambiar videos:</strong> Busca <code>&lt;iframe src="https://www.youtube.com/embed/CODIGO"&gt;</code> y cambia el CODIGO por el de tu video</p>
+            <p><strong>Tienes 10 espacios para imágenes</strong> distribuidos en las secciones</p>
+        </div>
+    </div>
+
+    <!-- TEAM SECTION -->
+    <div class="team-section" id="team">
+        <div class="container">
+            <h2 class="team-title">Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="icon">✨</div>
+                    <h3>Araceli Valenzuela</h3>
+                </div>
+                <div class="team-card">
+                    <div class="icon">🌸</div>
+                    <h3>Saúl Santacruz</h3>
+                </div>
+                <div class="team-card">
+                    <div class="icon">💖</div>
+                    <h3>Víctor Cadena</h3>
+                </div>
+                <div class="team-card">
+                    <div class="icon">🌺</div>
+                    <h3>Cristina Ramírez</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENT SECTIONS -->
+    <div class="content-section">
+        <div class="container">
+
+            <!-- SECCIÓN 1: APLICACIÓN -->
+            <div class="section-block" id="aplicacion">
+                <div class="section-header">
+                    <h2>1. Aplicación de la Metodología Etnográfica en Educación</h2>
+                    <p>Comprendiendo la cultura escolar desde adentro</p>
+                </div>
+                <div class="section-content">
+                    <div class="two-column">
+                        <div class="image-container">
+                            <!-- IMAGEN 1: Método Etnográfico -->
+                            <!-- <img src="image1.jpeg" alt="Método Etnográfico"> -->
+                            <span class="placeholder-text">📷 IMAGEN 1<br>Método Etnográfico<br>(image1.jpeg)</span>
+                        </div>
+                        <div class="text-content">
+                            <h3>¿Qué es?</h3>
+                            <p>La metodología etnográfica en educación es una investigación cualitativa profunda que estudia la cultura, interacciones y significados dentro del entorno escolar para comprender y mejorar las prácticas pedagógicas.</p>
+                            <p>Permite a los docentes investigar su propio contexto a través de la observación participante y entrevistas, transformando la intuición en investigación rigurosa y promoviendo la equidad.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        ✨ Se enfoca en describir la vida en el aula y la escuela como un microcosmos cultural, sin manipular variables, y busca generar alternativas para el cambio social y educativo
+                    </div>
+
+                    <div class="two-column" style="margin-top: 3rem;">
+                        <div class="text-content">
+                            <h3>🔍 Observación y Trabajo de Campo</h3>
+                            <p>El eje central es la <strong>"observación participante"</strong>, donde el investigador se integra al ambiente escolar para registrar comportamientos, interacciones, rutinas y discursos.</p>
+                            <ul>
+                                <li>Dinámicas pedagógicas</li>
+                                <li>Modos de aprendizaje</li>
+                                <li>Clima escolar</li>
+                                <li>Prácticas institucionales</li>
+                            </ul>
+                        </div>
+                        <div class="image-container">
+                            <!-- IMAGEN 2: La Etnografía y el Maestro -->
+                            <!-- <img src="image2.jpeg" alt="La Etnografía y el Maestro"> -->
+                            <span class="placeholder-text">📷 IMAGEN 2<br>La Etnografía y el Maestro<br>(image2.jpeg)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: ENTREVISTAS -->
+            <div class="section-block" id="entrevistas">
+                <div class="section-header">
+                    <h2>2. Entrevistas</h2>
+                    <p>Voces que enriquecen la comprensión</p>
+                </div>
+                <div class="section-content">
+                    <div class="two-column">
+                        <div class="image-container">
+                            <!-- IMAGEN 3: Etnografía en RRHH -->
+                            <!-- <img src="image3.jpeg" alt="Etnografía en RRHH"> -->
+                            <span class="placeholder-text">📷 IMAGEN 3<br>Etnografía en Recursos Humanos<br>(image3.jpeg)</span>
+                        </div>
+                        <div class="text-content">
+                            <h3>Complemento esencial</h3>
+                            <p>Las entrevistas complementan la observación porque permiten conocer las interpretaciones y sentidos que los actores atribuyen a sus acciones.</p>
+                            <p>Fortalecen la comprensión profunda de la cultura escolar al aportar voces y narrativas personales que enriquecen los hallazgos.</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h3 style="color: #c44569; font-size: 1.8rem; margin-bottom: 1.5rem;">📋 Tipos de Entrevistas en Educación</h3>
+                        <div class="two-column">
+                            <div class="image-container">
+                                <!-- IMAGEN 4: Blogger image -->
+                                <!-- <img src="image4.jpeg" alt="Entrevista educativa"> -->
+                                <span class="placeholder-text">📷 IMAGEN 4<br>Entrevista Educativa<br>(image4.jpeg)</span>
+                            </div>
+                            <div class="text-content">
+                                <p>En educación se emplean principalmente entrevistas abiertas o semiestructuradas, útiles para explorar:</p>
+                                <ul>
+                                    <li>Experiencias estudiantiles de aprendizaje</li>
+                                    <li>Prácticas docentes y sus fundamentos</li>
+                                    <li>Relaciones entre pares</li>
+                                    <li>Percepciones sobre normas, evaluaciones y clima escolar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="image-container" style="margin-top: 2rem; height: 250px;">
+                        <!-- IMAGEN 5: Entrevista del profesor -->
+                        <!-- <img src="image5.jpeg" alt="Entrevista del profesor"> -->
+                        <span class="placeholder-text">📷 IMAGEN 5<br>Entrevista del Profesor de Crianza<br>(image5.jpeg)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: TEORIZACIÓN -->
+            <div class="section-block" id="teorizacion">
+                <div class="section-header">
+                    <h2>3. Teorización</h2>
+                    <p>Del dato a la comprensión conceptual</p>
+                </div>
+                <div class="section-content">
+                    <div class="two-column">
+                        <div class="text-content">
+                            <h3>Proceso continuo</h3>
+                            <p>Es un proceso continuo mediante el cual el investigador interpreta los datos y los vincula con marcos conceptuales existentes (sociología de la educación, antropología, psicología cultural, etc.).</p>
+                            <div class="highlight-box">
+                                💡 En la etnografía educativa, la teoría no se impone desde el inicio, sino que emerge en diálogo con los datos
+                            </div>
+                        </div>
+                        <div class="image-container">
+                            <!-- IMAGEN 6: Estrategias de aprendizaje -->
+                            <!-- <img src="image6.jpeg" alt="Estrategias de aprendizaje"> -->
+                            <span class="placeholder-text">📷 IMAGEN 6<br>Estrategias de Aprendizaje<br>(image6.jpeg)</span>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #c44569; font-size: 1.8rem; margin: 3rem 0 1.5rem;">🎯 Objetivos de la Teorización</h3>
+                    <ul style="margin-left: 2rem; font-size: 1.05rem;">
+                        <li>Construir categorías analíticas</li>
+                        <li>Identificar patrones culturales y relaciones de poder</li>
+                        <li>Explicar prácticas pedagógicas y significados compartidos</li>
+                        <li>Generar propuestas conceptuales relevantes para la comunidad educativa</li>
+                    </ul>
+
+                    <div class="two-column" style="margin-top: 3rem;">
+                        <div class="image-container">
+                            <!-- IMAGEN 7: La Etnografía y el Maestro -->
+                            <!-- <img src="image7.jpeg" alt="La Etnografía y el Maestro 2"> -->
+                            <span class="placeholder-text">📷 IMAGEN 7<br>La Etnografía y el Maestro<br>(image7.jpeg)</span>
+                        </div>
+                        <div class="text-content">
+                            <h3>📊 Niveles del Proceso</h3>
+                            <p><strong>1. Descripción Normal:</strong> Registro objetivo de lo observado</p>
+                            <p><strong>2. Descripción Endógena:</strong> Comprensión desde la perspectiva de los participantes</p>
+                            <p><strong>3. Teorización Original:</strong> Construcción de explicaciones conceptuales nuevas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: ESTRUCTURAS -->
+            <div class="section-block" id="estructuras">
+                <div class="section-header">
+                    <h2>4. Estructuras Particulares</h2>
+                    <p>La organización de la vida escolar</p>
+                </div>
+                <div class="section-content">
+                    <div class="two-column">
+                        <div class="image-container">
+                            <!-- IMAGEN 8: Estructura educativa -->
+                            <!-- <img src="image8.png" alt="Estructura educativa"> -->
+                            <span class="placeholder-text">📷 IMAGEN 8<br>Estructura Educativa<br>(image8.png)</span>
+                        </div>
+                        <div class="text-content">
+                            <h3>Identificando patrones</h3>
+                            <p>En la investigación etnográfica se identifican estructuras particulares que organizan la vida escolar. Analizar estas estructuras permite comprender cómo se configuran los procesos educativos y cómo influyen en la experiencia escolar.</p>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #c44569; font-size: 1.8rem; margin: 3rem 0 1.5rem;">🏫 Ejemplos de Estructuras Particulares</h3>
+                    <div class="two-column">
+                        <div class="text-content">
+                            <ul>
+                                <li><strong>Normas y reglas del aula:</strong> Regulan el comportamiento y la interacción</li>
+                                <li><strong>Jerarquías:</strong> Entre docentes, directivos y estudiantes</li>
+                                <li><strong>Rituales escolares:</strong> Formaciones, evaluaciones, celebraciones</li>
+                                <li><strong>Estrategias de aprendizaje:</strong> Propias de cada institución</li>
+                                <li><strong>Prácticas culturales compartidas:</strong> Lenguajes, símbolos, valores</li>
+                            </ul>
+                        </div>
+                        <div class="image-container">
+                            <!-- IMAGEN 9: Normas de clase -->
+                            <!-- <img src="image9.jpeg" alt="Normas de clase"> -->
+                            <span class="placeholder-text">📷 IMAGEN 9<br>Normas de Clase<br>(image9.jpeg)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 5: SÍNTESIS -->
+            <div class="section-block" id="sintesis">
+                <div class="section-header">
+                    <h2>5. Síntesis Conceptual</h2>
+                    <p>Integrando todos los elementos</p>
+                </div>
+                <div class="section-content">
+                    <div class="two-column">
+                        <div class="text-content">
+                            <h3>Resultado integrador</h3>
+                            <p><strong>Es el resultado integrador del proceso etnográfico.</strong></p>
+                            <h4 style="color: #c44569; margin-top: 2rem;">🔗 Consiste en Articular:</h4>
+                            <ul>
+                                <li>La información obtenida por observación</li>
+                                <li>Las voces recogidas en las entrevistas</li>
+                                <li>Los patrones y categorías descubiertas</li>
+                                <li>La teoría generada o fortalecida</li>
+                            </ul>
+                        </div>
+                        <div class="image-container">
+                            <!-- IMAGEN 10: Síntesis conceptual -->
+                            <!-- <img src="image10.png" alt="Síntesis conceptual"> -->
+                            <span class="placeholder-text">📷 IMAGEN 10<br>Síntesis Conceptual<br>(image10.png)</span>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 3rem;">
+                        🌟 Esta metodología produce una comprensión global del fenómeno estudiado y ofrece aportaciones interpretativas que pueden servir para mejorar prácticas educativas
+                    </div>
+
+                    <h3 style="color: #c44569; font-size: 1.8rem; margin: 3rem 0 1.5rem;">💡 Aplicaciones Prácticas</h3>
+                    <ul style="margin-left: 2rem; font-size: 1.05rem;">
+                        <li>Diseñar intervenciones pedagógicas</li>
+                        <li>Comprender el clima escolar</li>
+                        <li>Promover la inclusión</li>
+                        <li>Analizar estilos docentes</li>
+                        <li>Mejorar la organización del aula</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DIAGRAMA CONCEPTUAL -->
+            <div class="diagram-section">
+                <h2 class="diagram-title">🔄 Diagrama Conceptual del Proceso</h2>
+                <div class="diagram-flow">
+                    <div class="flow-box">
+                        <h4>🎯 Se basa en la comprensión de:</h4>
+                        <p><strong>LA CULTURA ESCOLAR Y SUS SIGNIFICADOS</strong></p>
+                    </div>
+                    
+                    <div class="flow-arrow">⬇️</div>
+                    
+                    <div class="flow-box">
+                        <h4>🔍 Mediante tres componentes:</h4>
+                        <p><strong>📝 OBSERVACIÓN PARTICIPANTE:</strong> Registra la vida cotidiana</p>
+                        <p><strong>🎤 ENTREVISTAS:</strong> Conocen percepciones y sentidos</p>
+                        <p><strong>🧠 TEORIZACIÓN:</strong> Construye categorías y explicaciones</p>
+                    </div>
+                    
+                    <div class="flow-arrow">⬇️</div>
+                    
+                    <div class="flow-box">
+                        <h4>📊 Revelan:</h4>
+                        <p><strong>ESTRUCTURAS PARTICULARES DEL CONTEXTO</strong></p>
+                        <p style="font-size: 0.95rem;">(Normas, rutinas, relaciones, prácticas pedagógicas y valores compartidos)</p>
+                    </div>
+                    
+                    <div class="flow-arrow">⬇️</div>
+                    
+                    <div class="flow-box
